@@ -40,15 +40,9 @@ static const OnPressExactEntry kExact[] = {
     {"id_cheats_visual_menu", id_cheats_visual_menu},
     {"id_cheats_visual_render", id_cheats_visual_render},
     {"id_find_me_x",
-     +[](OnPressContext &) { return find_me("X: x.com/Alex0_SH"); }},
-    {"id_find_me_youtube",
-     +[](OnPressContext &) { return find_me("YouTube: AlexZero"); }},
-    {"id_find_me_discord",
-     +[](OnPressContext &) { return find_me("Discord: alex0sh"); }},
-    {"id_find_me_telegram",
-     +[](OnPressContext &) { return find_me("Telegram: t.me/missgoodpussy"); }},
-    {"id_find_me_tiktok",
-     +[](OnPressContext &) { return find_me("TikTok: tiktok.com/@mealexzero"); }},
+     +[](OnPressContext &) { return find_me("X: x.com/itsmja00"); }},
+    {"id_find_me_github",
+     +[](OnPressContext &) { return find_me("GitHub: github.com/mja00"); }},
 };
 
 const OnPressExactEntry *onpress_aniketos_exact(size_t *count) {

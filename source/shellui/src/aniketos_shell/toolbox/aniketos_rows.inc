@@ -25,13 +25,6 @@ void append_cheats_visual_options(ps5ui::Group& g) {
 void append_find_me_rows(ps5ui::Group& g) {
   g.label("id_find_me_info", toolbox_i18n::tr("about.find_me.info"),
           ps5ui::Style::Center)
-      .button("id_find_me_x", "X", "@Alex0_SH", std::nullopt, kIconSocialX)
-      .button("id_find_me_youtube", "YouTube", "AlexZero", std::nullopt,
-              kIconSocialYouTube)
-      .button("id_find_me_discord", "Discord", "alex0sh", std::nullopt,
-              kIconSocialDiscord)
-      .button("id_find_me_telegram", "Telegram", "@missgoodpussy",
-              std::nullopt, kIconSocialTelegram)
-      .button("id_find_me_tiktok", "TikTok", "@mealexzero", std::nullopt,
-              kIconSocialTikTok);
+      .button("id_find_me_x", "X", "@itsmja00", std::nullopt, kIconSocialX)
+      .button("id_find_me_github", "GitHub", "mja00", std::nullopt, kIconAbout);
 }

@@ -856,14 +856,6 @@ constexpr const char* kIconProject =
     ONION_DIST_USER_DATA_ROOT "/assets/icon_xml_project.png";
 constexpr const char* kIconSocialX =
     ONION_DIST_USER_DATA_ROOT "/assets/icon_xml_social_x.png";
-constexpr const char* kIconSocialYouTube =
-    ONION_DIST_USER_DATA_ROOT "/assets/icon_xml_social_youtube.png";
-constexpr const char* kIconSocialDiscord =
-    ONION_DIST_USER_DATA_ROOT "/assets/icon_xml_social_discord.png";
-constexpr const char* kIconSocialTelegram =
-    ONION_DIST_USER_DATA_ROOT "/assets/icon_xml_social_telegram.png";
-constexpr const char* kIconSocialTikTok =
-    ONION_DIST_USER_DATA_ROOT "/assets/icon_xml_social_tiktok.png";
 constexpr const char* kIconUpdate =
     ONION_DIST_USER_DATA_ROOT "/assets/icon_xml_update.png";
 
@@ -1322,8 +1314,12 @@ void append_toolbox_about_group(ps5ui::Group& g) {
                 .label("id_about_lineage_zhithemes",
                        toolbox_i18n::tr("about.lineage.zhithemes"),
                        ps5ui::Style::Center)
-                .label("id_credit_andriushka",
-                       "\xE2\x98\x85 " ONION_DIST_NAME ": AlexZero & Andriushka.exe",
+                .label("id_about_lineage_aniketos",
+                       "- AniketosHEN (AlexZero & Andriushka.exe) \xE2\x80\x94 "
+                       "source base of " ONION_DIST_NAME,
+                       ps5ui::Style::Center)
+                .label("id_credit_author",
+                       "\xE2\x98\x85 " ONION_DIST_NAME " by mja00",
                        ps5ui::Style::Center)
                 .label("id_about_more", toolbox_i18n::tr("about.more"),
                        ps5ui::Style::Center);
@@ -1386,7 +1382,7 @@ void append_toolbox_about_group(ps5ui::Group& g) {
                        ps5ui::Style::Center)
                 /* Themes: ZhiThemes GPL 7(b) attribution (ws-docs). */
                 .label("id_project_zhithemes",
-                       "ZhiThemes by Zhi - modified for AniketosHEN - "
+                       "ZhiThemes by Zhi - modified for " ONION_DIST_NAME " - "
                        "https://github.com/itsRealZhi/ZhiThemes",
                        ps5ui::Style::Center);
           },
