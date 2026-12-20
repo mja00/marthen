@@ -1,0 +1,72 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bash bc build-essential ca-certificates clang-18 cmake curl \
+            git librsvg2-bin lld-18 llvm-18 make nasm ninja-build perl \
+            pkg-config python3 python3-pyelftools unzip wget xz-utils
+
+      - name: Fetch PS5 payload SDK + libcurl/CA homebrew packages
+        run: |
+          set -euo pipefail
+          SDK="$RUNNER_TEMP/ps5-payload-sdk"
+          curl -fsSL --retry 3 -o /tmp/sdk.zip \
+            https://github.com/ps5-payload-dev/sdk/releases/latest/download/ps5-payload-sdk.zip
+          unzip -q /tmp/sdk.zip -d "$RUNNER_TEMP/sdkout"
+          mv "$RUNNER_TEMP/sdkout/ps5-payload-sdk" "$SDK"
+          # util links sodium: the official zip lacks libcurl/OpenSSL; pacbrew
+          # publishes the prebuilt homebrew dev tree (libcurl.a, curl.h, CA bundle).
+          curl -fsSL --retry 3 -o /tmp/pacbrew-dev.tar.gz \
+            https://github.com/ps5-payload-dev/pacbrew-repo/releases/download/v0.41.1/ps5-payload-dev.tar.gz
+          mkdir -p /tmp/pacbrew "$SDK/target/user/homebrew"
+          tar xzf /tmp/pacbrew-dev.tar.gz -C /tmp/pacbrew \
+            opt/ps5-payload-sdk/target/user/homebrew
+          cp -a /tmp/pacbrew/opt/ps5-payload-sdk/target/user/homebrew/. \
+            "$SDK/target/user/homebrew/"
+          test -f "$SDK/target/user/homebrew/include/curl/curl.h"
+          test -f "$SDK/target/user/homebrew/lib/libcurl.a"
+          test -f "$SDK/target/user/homebrew/etc/ca-bundle.crt"
+          echo "PS5_PAYLOAD_SDK=$SDK" >> "$GITHUB_ENV"
+
+      - name: Build MartHen
+        run: |
+          chmod +x scripts/*.sh
+          bash scripts/build.sh --release --jobs "$(nproc)"
+
+      - name: Publish rolling release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=ci-latest
+          SHA_SHORT="${GITHUB_SHA:0:8}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "MartHen latest build" \
+              --notes "Automated build of \`${GITHUB_SHA}\`."
+          else
+            gh release create "$TAG" --title "MartHen latest build" \
+              --notes "Automated build of \`${GITHUB_SHA}\`." --latest
+          fi
+          gh release upload "$TAG" --clobber \
+            build/bin/bootstrapper.elf \
+            build/bin/AniketosHEN.elf \
+            build/bin/bootstrapper.elf.lzma \
+            build/bin/bootstrapper.elf.sha1 \
+            build/bin/bootstrapper.elf.lzma.size
+          echo "Published ${SHA_SHORT} artifacts to ${TAG}" >> "$GITHUB_STEP_SUMMARY"
