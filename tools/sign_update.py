@@ -79,10 +79,10 @@ def main():
     if len(elf) > MAX_SIZE:
         sys.exit(f"{args.elf} is larger than 64 MiB")
     # The unpacker starts a staged build only when it carries this tag.
-    if f"AniketosHEN version={version};".encode() not in elf:
+    if f"MartHen version={version};".encode() not in elf:
         sys.exit(f"{args.elf} was not built as {version} (ANIKETOSHEN_VERSION)")
     sha = hashlib.sha256(elf).hexdigest()
-    sig = sign(args.key, f"AniketosHEN|{version}|{len(elf)}|{sha}".encode())
+    sig = sign(args.key, f"MartHen|{version}|{len(elf)}|{sha}".encode())
     if len(sig) != 64:
         sys.exit("signing failed")
     signed = {"version": version, "size": len(elf), "sha256": sha,

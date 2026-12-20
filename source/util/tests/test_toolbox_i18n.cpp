@@ -71,7 +71,7 @@ static int test_default_zh(void) {
 
 static int test_en(void) {
   set_lang(Lang::En);
-  TEST_ASSERT_TRUE(std::strcmp(tr("root.title"), "★AniketosHEN Toolbox") == 0);
+  TEST_ASSERT_TRUE(std::strcmp(tr("root.title"), "★MartHen Toolbox") == 0);
   TEST_ASSERT_TRUE(std::strcmp(tr("group.pkg"), "Content Install & Management") == 0);
   TEST_ASSERT_TRUE(std::strcmp(tr("group.game"), "Game Tools") == 0);
   TEST_ASSERT_TRUE(std::strcmp(tr("group.game.sub"),

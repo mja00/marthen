@@ -10,7 +10,7 @@
  * ANIKETOSHEN_ALLOW_UNSIGNED_UPDATES is set. cmake/AniketosOptions.cmake
  * reads this line. */
 #define ONION_UPDATE_PRODUCTION_PUBKEY_HEX                                     \
-  "eccc400046ad40d56c666860a0dd07d0f9692cd190ef1f4cde200e2653f27f9f"
+  "8dc68107fd56593632c675311280101d61cda9d254e2cb0614251bc146c93275"
 
 /* Test builds pass their own key with -DANIKETOSHEN_UPDATE_PUBKEY=<hex>. */
 #ifndef ONION_UPDATE_PUBKEY_HEX

@@ -7,8 +7,8 @@ set(ONIONHEN_FTP_PLUGIN_ELF "${ONIONHEN_ROOT}/.cache/dependencies/FTPS00001.elf"
 
 # Bug-report address shown in crash notifications (see <onion/distribution.h>).
 # Left empty, the notification names the tracker without a link.
-set(ANIKETOSHEN_ISSUES_URL "" CACHE STRING
-	"Issue tracker URL shown in AniketosHEN crash notifications")
+set(ANIKETOSHEN_ISSUES_URL "https://github.com/mja00/marthen/issues" CACHE STRING
+	"Issue tracker URL shown in MartHen crash notifications")
 if(ANIKETOSHEN_ISSUES_URL)
 	if(NOT ANIKETOSHEN_ISSUES_URL MATCHES "^https://[A-Za-z0-9._~:/?#@!$&'()*+,;=-]+$")
 		message(FATAL_ERROR

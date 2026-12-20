@@ -52,6 +52,7 @@ jobs:
       - name: Publish rolling release
         env:
           GH_TOKEN: ${{ github.token }}
+          HEN_SIGNING_KEY: ${{ secrets.HEN_SIGNING_KEY }}
         run: |
           set -euo pipefail
           TAG=ci-latest
@@ -69,4 +70,26 @@ jobs:
             build/bin/bootstrapper.elf.lzma \
             build/bin/bootstrapper.elf.sha1 \
             build/bin/bootstrapper.elf.lzma.size
+
+          # Sign update.json so the in-HEN Update Manager accepts this build.
+          # Needs the HEN_SIGNING_KEY secret (Ed25519 PEM whose public half is
+          # baked in source/include/onion/update_key.h). Without it, updates
+          # are simply not offered; everything else is unaffected.
+          if [ -n "${HEN_SIGNING_KEY:-}" ]; then
+            KEY="$RUNNER_TEMP/marthen_update.pem"
+            printf '%s\n' "$HEN_SIGNING_KEY" > "$KEY"
+            chmod 600 "$KEY"
+            VER="$(strings build/bin/AniketosHEN.elf | sed -n 's/.*MartHen version=\([^;]*\);.*/\1/p' | head -1)"
+            test -n "$VER"
+            ASSET_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/AniketosHEN.elf"
+            python3 tools/sign_update.py build/bin/AniketosHEN.elf "$VER" "$KEY" \
+              --expect-pubkey 8dc68107fd56593632c675311280101d61cda9d254e2cb0614251bc146c93275 \
+              > "$RUNNER_TEMP/sign.json"
+            SIGN_JSON="$RUNNER_TEMP/sign.json" VER="$VER" ASSET_URL="$ASSET_URL" SHA_SHORT="$SHA_SHORT" \
+              python3 -c 'import json,os,datetime; s=json.load(open(os.environ["SIGN_JSON"])); json.dump({"version":os.environ["VER"],"tag":"ci-latest","channel":"stable","published_at":datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),"url":os.environ["ASSET_URL"],"sha256":s["sha256"],"size":s["size"],"summary":"MartHen rolling build "+os.environ["SHA_SHORT"],"sig":s["sig"]}, open("build/bin/update.json","w"), indent=2)'
+            gh release upload "$TAG" --clobber build/bin/update.json
+            echo "Signed update.json published (version ${VER})" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "HEN_SIGNING_KEY not set: skipped update.json (updates not offered)" >> "$GITHUB_STEP_SUMMARY"
+          fi
           echo "Published ${SHA_SHORT} artifacts to ${TAG}" >> "$GITHUB_STEP_SUMMARY"
