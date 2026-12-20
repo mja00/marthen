@@ -1,7 +1,19 @@
 cmake_minimum_required (VERSION 3.20)
 
 project("AniketosHEN")
-add_compile_options(-Wno-c2y-extensions -Wno-deprecated-literal-operator)
+# Newer Clang versions only: harmless to omit on older toolchains, and unknown
+# warning options would otherwise trip -Werror.
+include(CheckCXXCompilerFlag)
+set(CMAKE_REQUIRED_FLAGS "-Werror")
+check_cxx_compiler_flag(-Wno-c2y-extensions ONION_CLANG_C2Y_EXT)
+check_cxx_compiler_flag(-Wno-deprecated-literal-operator ONION_CLANG_DEP_LITERAL_OP)
+unset(CMAKE_REQUIRED_FLAGS)
+if(ONION_CLANG_C2Y_EXT)
+	add_compile_options(-Wno-c2y-extensions)
+endif()
+if(ONION_CLANG_DEP_LITERAL_OP)
+	add_compile_options(-Wno-deprecated-literal-operator)
+endif()
 
 set(PROJECT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
