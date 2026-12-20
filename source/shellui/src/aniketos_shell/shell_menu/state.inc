@@ -1,5 +1,5 @@
 constexpr const char *kMenuName = "id_anivsh_shell_menu";
-constexpr const char *kMenuBrandName = "Aniketos";
+constexpr const char *kMenuBrandName = "MartHen";
 constexpr const char *kOverlayName = "id_anivsh_shell_overlay";
 constexpr const char *kControlsName = "id_anivsh_shell_controls";
 constexpr const char *kAnomalyControlsName = "id_anivsh_anomaly_controls";

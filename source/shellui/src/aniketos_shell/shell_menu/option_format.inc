@@ -2,7 +2,7 @@ const char *tr(const char *key) { return toolbox_i18n::tr(key); }
 
 const char *menu_header_text() { return kMenuBrandName; }
 
-const char *menu_footer_text() { return "https://goodfeelings.cc"; }
+const char *menu_footer_text() { return "https://ps5.mart.fyi"; }
 
 const char *page_title(Page page) {
   switch (page) {

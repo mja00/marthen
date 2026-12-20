@@ -236,7 +236,7 @@ public:
     b.Alpha(tag_, 0.92f);
     footer_ = b.Label(card_, text(kP, kFooterBase, kW - 2 * kP, 19),
                       style(19, K::kLight, look.light ? K::kDarkInk : K::kWhite, K::kCentre),
-                      "https://goodfeelings.cc");
+                      "https://ps5.mart.fyi");
     b.Alpha(footer_, look.light ? 0.5f : 0.55f);
     /* hairlines under the brand and over the footer: the kit's Separator
        (fades out at both ends), white over the grey and the colour alike

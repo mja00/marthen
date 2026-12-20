@@ -610,8 +610,8 @@ function apparition(L, p) {
     box(u, '', 0, row, W, bodyH, { background: L.light ? `rgba(214,217,222,${op})` : `rgba(20,20,20,${op})` }),
     box(u, '', 0, footY, W, row, { background: banner }),
     box(u, 'grad', 0, row - 2, W, 2), box(u, 'grad', 0, footY - 2, W, 2),
-    box(u, 'hd', 0, off, W, row, { color: 'var(--c50)' }, h('span', { text: 'Aniketos' }), h('span', { class: 'pg', style: { width: u(Math.round(row * (L.light ? 1.5 : 1.22))), height: u(Math.round(row * (L.light ? 1.5 : 1.22))), marginLeft: u(Math.max(4, row * 0.24)) } }, ps5Tag())),
-    txt(u, 'c', 0, footY + off, W, row, 'https://goodfeelings.cc', { color: 'var(--c50)' }),
+    box(u, 'hd', 0, off, W, row, { color: 'var(--c50)' }, h('span', { text: 'MartHen' }), h('span', { class: 'pg', style: { width: u(Math.round(row * (L.light ? 1.5 : 1.22))), height: u(Math.round(row * (L.light ? 1.5 : 1.22))), marginLeft: u(Math.max(4, row * 0.24)) } }, ps5Tag())),
+    txt(u, 'c', 0, footY + off, W, row, 'https://ps5.mart.fyi', { color: 'var(--c50)' }),
   ];
   if (p.focus >= 0) kids.push(box(u, '', 0, row + p.focus * row, W, row, { background: L.light ? '#fff' : '#2a2a2a' }));
   p.rows.forEach((r, i) => {
@@ -828,9 +828,9 @@ function modern(L, p) {
   const ring = (y) => (L.light ? 'color-mix(in srgb,var(--r) 85%,#000)' : `color-mix(in srgb,var(--r) ${Math.round(90 * (1 - clamp(mdFade(y / H) * 1.2, 0, 1)))}%,#fff)`);
   kids.push(box(u, 'md-card', 0, 0, W, H), box(u, 'md-fade', 0, 0, W, H),
     h('div', { class: 'hd md-brand', style: { left: 0, top: u(50 - 27), width: u(W), height: u(36), gap: u(6) } },
-      h('span', { text: 'ANIKETOS' }), h('span', { class: 'pg', style: { width: u(64), height: u(64), margin: `0 ${u(-2)}` } }, ps5Tag())),
+      h('span', { text: 'MARTHEN' }), h('span', { class: 'pg', style: { width: u(64), height: u(64), margin: `0 ${u(-2)}` } }, ps5Tag())),
     box(u, 'md-line', P + 24, 70, W - 2 * P - 48, 1.5), box(u, 'md-line', P + 24, 994, W - 2 * P - 48, 1.5),
-    txt(u, 'c md-foot', P, 1020 - 19, W - 2 * P, 24, 'https://goodfeelings.cc'));
+    txt(u, 'c md-foot', P, 1020 - 19, W - 2 * P, 24, 'https://ps5.mart.fyi'));
   const open = MD_AREAS.indexOf(String(p.page).split('.')[0]) + 1, n = MD_AREAS.length + 1, step = (W - 2 * P) / 6;
   const first = clamp(open - 4, 0, n - 6);
   ['quick_menu', ...MD_AREAS.map((a) => SW_ICONS[a])].forEach((name, i) => {
