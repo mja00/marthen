@@ -478,6 +478,7 @@
     "vsh.game_overlay.ip": "IP-адрес",
     "vsh.game_overlay.memory": "Память",
     "vsh.game_overlay.position": "Положение панели мониторинга",
+    "vsh.accent.color": "Акцентный цвет",
     "vsh.global_theme.color": "Глобальный цвет",
     "controller.lightbar": "Световая панель",
     "vsh.bg.background_color": "Цвет фона",

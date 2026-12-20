@@ -478,6 +478,7 @@
     "vsh.game_overlay.ip": "IP address",
     "vsh.game_overlay.memory": "Memory",
     "vsh.game_overlay.position": "Monitor bar position",
+    "vsh.accent.color": "Accent color",
     "vsh.global_theme.color": "Global color",
     "controller.lightbar": "Light bar",
     "vsh.bg.background_color": "Background color",

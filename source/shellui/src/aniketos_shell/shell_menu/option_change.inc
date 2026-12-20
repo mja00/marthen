@@ -153,6 +153,22 @@ bool step_home_video(int direction) {
 bool change_standalone_option(const Option &option, int direction) {
   bool changed = true;
   switch (option.id) {
+  case OptionId::AccentPreset: {
+    const int count = AniketosTheme::AccentPresetCount();
+    const int at = std::clamp(g_settings.accent_preset, 0, count - 1);
+    const int next = std::clamp(at + direction, 0, count - 1);
+    changed = next != at;
+    if (changed) {
+      g_settings.accent_preset = next;
+      /* Custom leaves the Global color slider in control. */
+      if (next != AniketosTheme::kAccentPresetCustom) {
+        const AniketosTheme::RGB c = AniketosTheme::AccentPresetColor(next);
+        apply_global_theme(c.r, c.g, c.b);
+        AniketosTheme::RequestApply();
+      }
+    }
+    break;
+  }
   case OptionId::MenuThemeSelector:
     g_settings.vsh_menu_theme =
         cycle_theme(g_settings.vsh_menu_theme, direction);

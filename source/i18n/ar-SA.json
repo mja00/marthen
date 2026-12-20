@@ -478,6 +478,7 @@
     "vsh.game_overlay.ip": "عنوان IP",
     "vsh.game_overlay.memory": "الذاكرة",
     "vsh.game_overlay.position": "موضع شريط المراقبة",
+    "vsh.accent.color": "لون التمييز",
     "vsh.global_theme.color": "اللون العام",
     "controller.lightbar": "شريط الإضاءة",
     "vsh.bg.background_color": "لون الخلفية",

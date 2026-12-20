@@ -71,4 +71,14 @@ ThemeConfig ConfigFromSettings(const onion::Settings &settings);
 ThemeConfig OutlineConfigFromSettings(const onion::Settings &settings);
 void ApplyPresetToSettings(onion::Settings &settings, Preset preset);
 
+/* Accent colour picker (preferences): a short palette for the global theme
+   accent (apply_global_theme recolours clock, focus, menu, panels). Index
+   kAccentPresetCustom is "Custom": the Global color RGB slider stays in
+   control. AccentPresetColor returns 0..1 RGB and is only valid below
+   kAccentPresetCustom. */
+constexpr int kAccentPresetCustom = 8;
+constexpr int AccentPresetCount() { return 9; }
+const char *AccentPresetName(int index);
+RGB AccentPresetColor(int index);
+
 } // namespace AniketosTheme

@@ -668,6 +668,9 @@ void system_look_pages(Page page, std::vector<Option> &options) {
     options = {
         toggle(tr("vsh.global_theme.enable"), OptionId::GlobalThemeEnabled,
                g_settings.vsh_global_theme_enabled),
+        strings(tr("vsh.accent.color"), OptionId::AccentPreset,
+                AniketosTheme::AccentPresetName(g_settings.accent_preset),
+                AniketosTheme::AccentPresetCount()),
         color_slider(tr("vsh.global_theme.color"), OptionId::ColorGlobal),
         color_animation_choice(tr("vsh.common.animation"),
                                OptionId::GlobalThemeAnimation),

@@ -478,6 +478,7 @@
     "vsh.game_overlay.ip": "IP 주소",
     "vsh.game_overlay.memory": "메모리",
     "vsh.game_overlay.position": "모니터 바 위치",
+    "vsh.accent.color": "강조 색상",
     "vsh.global_theme.color": "전역 색상",
     "controller.lightbar": "라이트 바",
     "vsh.bg.background_color": "배경 색상",

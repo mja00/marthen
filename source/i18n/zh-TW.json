@@ -478,6 +478,7 @@
     "vsh.game_overlay.ip": "IP 位址",
     "vsh.game_overlay.memory": "記憶體",
     "vsh.game_overlay.position": "監控列位置",
+    "vsh.accent.color": "強調色",
     "vsh.global_theme.color": "全域顏色",
     "controller.lightbar": "燈條",
     "vsh.bg.background_color": "背景顏色",

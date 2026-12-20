@@ -159,4 +159,37 @@ void ApplyPresetToSettings(onion::Settings &settings, Preset preset) {
   }
 }
 
+namespace {
+struct AccentEntry {
+  const char *name;
+  int r, g, b; /* 0..255 */
+};
+/* Index order is the picker order; keep kAccentPresetCustom (8) last.
+   Red is the out-of-the-box global theme (255 10 20, see
+   shell_menu_settings.def). */
+constexpr AccentEntry kAccents[] = {
+    {"Red", 255, 10, 20},     {"Orange", 255, 120, 0},
+    {"Gold", 255, 196, 0},    {"Green", 0, 220, 110},
+    {"Cyan", 0, 220, 255},    {"Blue", 0, 126, 255},
+    {"Purple", 174, 42, 255}, {"Pink", 255, 48, 150},
+};
+constexpr int kAccentCount =
+    static_cast<int>(sizeof(kAccents) / sizeof(kAccents[0]));
+} // namespace
+
+const char *AccentPresetName(int index) {
+  if (index == kAccentPresetCustom)
+    return "Custom";
+  if (index < 0 || index >= kAccentCount)
+    return "Red";
+  return kAccents[index].name;
+}
+
+RGB AccentPresetColor(int index) {
+  if (index < 0 || index >= kAccentCount)
+    index = 0;
+  return {kAccents[index].r / 255.0f, kAccents[index].g / 255.0f,
+          kAccents[index].b / 255.0f};
+}
+
 } // namespace AniketosTheme

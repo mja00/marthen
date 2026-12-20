@@ -112,6 +112,7 @@ enum class OptionType {
 enum class OptionId {
   None,
   GlobalThemeEnabled,
+  AccentPreset,
   GlobalThemeAnimation,
   GlobalThemeAnimationSpeed,
   MenuThemeSelector,

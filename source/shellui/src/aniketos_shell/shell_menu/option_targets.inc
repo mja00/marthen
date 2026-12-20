@@ -84,6 +84,8 @@ bool &toggle_target(OptionId id) {
 
 int &int_target(OptionId id) {
   switch (id) {
+  case OptionId::AccentPreset:
+    return g_settings.accent_preset;
   case OptionId::GlobalThemeAnimation:
     return g_settings.vsh_color_animation;
   case OptionId::GlobalThemeAnimationSpeed:

@@ -478,6 +478,7 @@
     "vsh.game_overlay.ip": "ที่อยู่ IP",
     "vsh.game_overlay.memory": "หน่วยความจำ",
     "vsh.game_overlay.position": "ตำแหน่งแถบเฝ้าดู",
+    "vsh.accent.color": "สีเน้น",
     "vsh.global_theme.color": "สีส่วนกลาง",
     "controller.lightbar": "ไลท์บาร์",
     "vsh.bg.background_color": "สีพื้นหลัง",
