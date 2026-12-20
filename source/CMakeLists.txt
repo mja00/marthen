@@ -1,6 +1,7 @@
 cmake_minimum_required (VERSION 3.20)
 
 project("AniketosHEN")
+add_compile_options(-Wno-c2y-extensions -Wno-deprecated-literal-operator)
 
 set(PROJECT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")

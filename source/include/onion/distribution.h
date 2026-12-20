@@ -15,8 +15,9 @@
 #pragma once
 
 /* Name shown to users, in logs, notifications and artifact names. */
-#define ONION_DIST_NAME "AniketosHEN"
-/* Directory component under /data, /user/data and on USB drives. */
+#define ONION_DIST_NAME "MartHen"
+/* Directory component under /data, /user/data and on USB drives.
+   Kept as AniketosHEN so existing data dirs and plugin paths stay compatible. */
 #define ONION_DIST_DIR_NAME "AniketosHEN"
 
 /* The upstream distribution this tree derives from and migrates from. */

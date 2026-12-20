@@ -2,6 +2,8 @@
 
 set(ONIONHEN_SHADOWMOUNT_ELF "${ONIONHEN_ROOT}/.cache/dependencies/shadowmountplus.elf"
 	CACHE FILEPATH "Path to the ShadowMountPlus ELF embedded by the bootstrapper")
+set(ONIONHEN_FTP_PLUGIN_ELF "${ONIONHEN_ROOT}/.cache/dependencies/FTPS00001.elf"
+	CACHE FILEPATH "Path to the FTP server plugin embedded by the bootstrapper")
 
 # Bug-report address shown in crash notifications (see <onion/distribution.h>).
 # Left empty, the notification names the tracker without a link.

@@ -76,6 +76,9 @@ SourcesFile default_sources() {
   SourcesFile out;
   out.sources.push_back({std::string(kBuiltinSourceName),
                          std::string(kBuiltinSourceUrl), true});
+  // MartHen: ship the mart.fyi catalog (Web Browser + tools) by default.
+  out.sources.push_back({std::string("mart.fyi"),
+                         std::string("https://ps5.mart.fyi/payloads.json"), false});
   return out;
 }
 

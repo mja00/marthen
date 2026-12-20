@@ -13,6 +13,9 @@
 #ifndef ONIONHEN_SHADOWMOUNT_ELF
 #define ONIONHEN_SHADOWMOUNT_ELF "../assets/shadowmountplus.elf"
 #endif
+#ifndef ONIONHEN_FTP_PLUGIN_ELF
+#define ONIONHEN_FTP_PLUGIN_ELF "../assets/FTPS00001.elf"
+#endif
 #ifndef ONIONHEN_ICON_ASSET_DIR
 #define ONIONHEN_ICON_ASSET_DIR "../assets"
 #endif
@@ -94,5 +97,20 @@ __asm__(".intel_syntax noprefix\n"
     ".align  4\n"
     "shadowmount_size:\n"
     ".int    shadowmount_end - shadowmount_start\n"
+
+    /* Bundled FTP server plugin (OnionBuddies/onionHEN-ftpsrv-plugin).
+     * Seeded into /data/AniketosHEN/plugins/ on first run so the FTP
+     * toggle appears without a manual install. */
+    ".global ftpplugin_start\n"
+    ".type   ftpplugin_start, @object\n"
+    ".align  16\n"
+    "ftpplugin_start:\n"
+    ".incbin \"" ONIONHEN_FTP_PLUGIN_ELF "\"\n"
+    "ftpplugin_end:\n"
+    ".global ftpplugin_size\n"
+    ".type  ftpplugin_size, @object\n"
+    ".align  4\n"
+    "ftpplugin_size:\n"
+    ".int    ftpplugin_end - ftpplugin_start\n"
 
 );

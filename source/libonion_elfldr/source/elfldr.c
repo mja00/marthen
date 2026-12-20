@@ -648,12 +648,45 @@ elfldr_rfork_entry(void* argv) {
 }
 
 
+static int
+pt_breakat_local(pid_t pid, intptr_t brkpoint) {
+  uint8_t int3instr = 0xcc;
+  uint8_t orginstr;
+
+  if(kernel_mprotect(pid, brkpoint, PAGE_SIZE,
+                     PROT_READ | PROT_WRITE | PROT_EXEC)) {
+    LOG_PUTS("kernel_mprotect failed");
+    return -1;
+  }
+  if(pt_copyout(pid, brkpoint, &orginstr, sizeof(orginstr))) {
+    LOG_PERROR("pt_copyout");
+    return -1;
+  }
+  if(pt_copyin(pid, &int3instr, brkpoint, sizeof(int3instr))) {
+    LOG_PERROR("pt_copyin");
+    return -1;
+  }
+  if(pt_continue(pid, SIGCONT)) {
+    LOG_PERROR("pt_continue");
+    return -1;
+  }
+  if(waitpid(pid, 0, 0) == -1) {
+    LOG_PERROR("waitpid");
+    return -1;
+  }
+  if(pt_copyin(pid, &orginstr, brkpoint, sizeof(orginstr))) {
+    LOG_PERROR("pt_copyin");
+    return -1;
+  }
+  return 0;
+}
+
 pid_t
 elfldr_spawn(int stdio, char* const argv[], uint8_t* elf, size_t payload_size) {
-  uint8_t int3instr = 0xcc;
   struct kevent evt;
+  intptr_t libkernel_entry;
   intptr_t brkpoint;
-  uint8_t orginstr;
+  off_t main_offset;
   void *stack;
   pid_t pid;
   int kq;
@@ -701,51 +734,30 @@ elfldr_spawn(int stdio, char* const argv[], uint8_t* elf, size_t payload_size) {
   free(stack);
   close(kq);
 
-  if(pt_syscall(pid, 599)) {
-    LOG_PT_PERROR(pid, "sys_dynlib_process_needed_and_relocate");
+  if(!(libkernel_entry=kernel_dynlib_entry_addr(pid, 1))) {
+    LOG_PUTS("kernel_dynlib_entry_addr(1) failed");
     pt_detach(pid, SIGKILL);
     return -1;
   }
-
-  elfldr_set_heap_size(pid, -1);
 
   if(!(brkpoint=kernel_dynlib_entry_addr(pid, 0))) {
-    LOG_PUTS("kernel_dynlib_entry_addr failed");
-    pt_detach(pid, SIGKILL);
-    return -1;
-  }
-  brkpoint += 58;
-
-  if(kernel_mprotect(pid, brkpoint, PAGE_SIZE,
-                     PROT_READ | PROT_WRITE | PROT_EXEC)) {
-    LOG_PUTS("kernel_mprotect failed");
+    LOG_PUTS("kernel_dynlib_entry_addr(0) failed");
     pt_detach(pid, SIGKILL);
     return -1;
   }
 
-  if(pt_copyout(pid, brkpoint, &orginstr, sizeof(orginstr))) {
-    LOG_PERROR("pt_copyout");
-    pt_detach(pid, SIGKILL);
-    return -1;
-  }
-  if(pt_copyin(pid, &int3instr, brkpoint, sizeof(int3instr))) {
-    LOG_PERROR("pt_copyin");
-    pt_detach(pid, SIGKILL);
-    return -1;
-  }
+  main_offset = (kernel_get_fw_version() < 0x14000000) ? 58 : 63;
 
-  if(pt_continue(pid, SIGCONT)) {
-    LOG_PERROR("pt_continue");
+  /* 14.00: continue through libkernel's relocation syscall, then let libc
+     allocate generous heap before stopping at eboot main. */
+  if(pt_breakat_local(pid, libkernel_entry + 15)) {
     pt_detach(pid, SIGKILL);
     return -1;
   }
-  if(waitpid(pid, 0, 0) == -1) {
-    LOG_PERROR("waitpid");
-    pt_detach(pid, SIGKILL);
-    return -1;
-  }
-  if(pt_copyin(pid, &orginstr, brkpoint, sizeof(orginstr))) {
-    LOG_PERROR("pt_copyin");
+  elfldr_set_heap_size(pid, -1);
+
+  brkpoint += main_offset;
+  if(pt_breakat_local(pid, brkpoint)) {
     pt_detach(pid, SIGKILL);
     return -1;
   }

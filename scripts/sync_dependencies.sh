@@ -36,6 +36,13 @@ SHADOWMOUNT_URL="https://github.com/drakmor/ShadowMountPlus/releases/download/${
 SHADOWMOUNT_SHA256="08c843018750bef013fe3a4de5f80c5c9738c6c2dafa2406e6b6e68d7585f3da"
 SHADOWMOUNT_MIN_BYTES=1048576
 
+# Bundled FTP server plugin (OnionBuddies/onionHEN-ftpsrv-plugin v0.0.3).
+# Seeded into /data/AniketosHEN/plugins/ on first run (FTP toggle).
+FTP_PLUGIN_VERSION="v0.0.3"
+FTP_PLUGIN_URL="https://github.com/OnionBuddies/onionHEN-ftpsrv-plugin/releases/download/${FTP_PLUGIN_VERSION}/FTPS00001.elf"
+FTP_PLUGIN_SHA256="7cd708bbd4ee94ff107c1701af83788b868fd96ebb09312bfbfc5962f36b0252"
+FTP_PLUGIN_MIN_BYTES=131072
+
 log()  { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 ok()   { printf '\033[1;32m[ok]\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m[warn]\033[0m %s\n' "$*"; }
@@ -235,6 +242,42 @@ sync_shadowmount() {
   die "shadowmountplus.elf unavailable (release download failed)"
 }
 
+ftp_plugin_looks_cached() {
+  local path="$1"
+  [[ -f "${path}" ]] || return 1
+  local sz
+  sz="$(wc -c < "${path}" | tr -d ' ')"
+  if [[ "${sz}" -lt "${FTP_PLUGIN_MIN_BYTES}" ]]; then
+    return 1
+  fi
+  if head -c 32 "${path}" 2>/dev/null | grep -Eq '(AniketosHEN|OnionHEN)-STUB'; then
+    return 1
+  fi
+  [[ "$(file_sha256 "${path}")" == "${FTP_PLUGIN_SHA256}" ]]
+}
+
+sync_ftp_plugin() {
+  local dest="${CACHE}/FTPS00001.elf"
+
+  if [[ "${FORCE_DOWNLOAD}" -eq 0 ]] &&
+      ftp_plugin_looks_cached "${dest}"; then
+    ok "FTPS00001.elf already present ($(wc -c < "${dest}" | tr -d ' ') bytes) -- skip download"
+    return 0
+  fi
+
+  log "ftp plugin: download onionHEN-ftpsrv-plugin ${FTP_PLUGIN_VERSION}"
+  if download_verified "${FTP_PLUGIN_URL}" "${dest}" "${FTP_PLUGIN_SHA256}"; then
+    ok "FTPS00001.elf (onionHEN-ftpsrv-plugin ${FTP_PLUGIN_VERSION}, sha256 verified)"
+    return 0
+  fi
+
+  if [[ "${STUB_MISSING}" -eq 1 ]]; then
+    stub "${dest}" "FTPS00001.elf"
+    return 0
+  fi
+  die "FTPS00001.elf unavailable (release download failed)"
+}
+
 main() {
   log "AniketosHEN dependency sync"
   echo "  third_party = ${TP}"
@@ -251,9 +294,10 @@ main() {
 
   sync_kstuff
   sync_shadowmount
+  sync_ftp_plugin
 
   log "Dependency sync done"
-  ls -lah "${CACHE}/kstuff.elf" "${CACHE}/shadowmountplus.elf" 2>/dev/null || true
+  ls -lah "${CACHE}/kstuff.elf" "${CACHE}/shadowmountplus.elf" "${CACHE}/FTPS00001.elf" 2>/dev/null || true
 }
 
 main

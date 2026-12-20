@@ -12,6 +12,8 @@
 
 extern uint8_t sicon_start[];
 extern const unsigned int sicon_size;
+extern uint8_t ftpplugin_start[];
+extern const unsigned int ftpplugin_size;
 
 #define ONION_ICON(name)                                                       \
   extern uint8_t name##_start[];                                               \
@@ -43,7 +45,15 @@ bool bootstrap_assets_write_notify_icon(void) {
 bool bootstrap_assets_write(void) {
   mkdir(ONION_DIST_DATA_ROOT, 0777);
   mkdir(ONION_DIST_DATA_ROOT "/assets", 0777);
+  mkdir(ONION_DIST_DATA_ROOT "/plugins", 0777);
   const bool startup_icon_ready = bootstrap_assets_write_notify_icon();
+
+  /* Seed the bundled FTP server plugin unless the player already has one.
+     Only-if-missing so a user-updated plugin is never overwritten. */
+  if (!if_exists(ONION_DIST_DATA_ROOT "/plugins/FTPS00001.elf"))
+    (void)write_file_atomic_if_changed(
+        ONION_DIST_DATA_ROOT "/plugins/FTPS00001.elf", ftpplugin_start,
+        ftpplugin_size);
 
   /* Unchanged files are left alone: these used to be rewritten (temp file,
      fsync, rename) on every start. */

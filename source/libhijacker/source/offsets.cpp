@@ -79,6 +79,12 @@ static constexpr uint32_t V1320 = 0x13200000;
 static constexpr uint32_t V1340 = 0x13400000;
 static constexpr uint32_t V1342 = 0x13420000;
 static constexpr uint32_t V1360 = 0x13600000;
+/* 14.x — offsets from PS5 SDK kernel.c 14.00–14.23 table. */
+static constexpr uint32_t V1400 = 0x14000000;
+static constexpr uint32_t V1410 = 0x14100000;
+static constexpr uint32_t V1420 = 0x14200000;
+static constexpr uint32_t V1422 = 0x14220000;
+static constexpr uint32_t V1423 = 0x14230000;
 
 
 
@@ -149,6 +155,9 @@ namespace offsets {
             case V1340: case V1342: case V1360:
                 allprocOffset = 0x28C9E80; /* kstuff 13_40..13_60 */
                 break;
+            case V1400: case V1410: case V1420: case V1422: case V1423:
+                allprocOffset = 0x28D9EA0; /* SDK 14.00..14.23 */
+                break;
             default:
                 LOG_WARN("Unsupported firmware version: 0x%x", getSystemSwVersion() & VERSION_MASK);
                 allprocOffset = -1;
@@ -186,6 +195,17 @@ namespace offsets {
                 return 0x0D73064;
             case V1000: case V1001: case V1020: case V1040: case V1060:
                 return 0x0D79064;
+            case V1200: case V1202: case V1220: case V1240: case V1260:
+            case V1270:
+                return 0x0D83064;
+            case V1300: case V1320:
+                return 0x0D99064;
+            case V1340: case V1342:
+                return 0x0D99064;
+            case V1360:
+                return 0x0D9C064;
+            case V1400: case V1410: case V1420: case V1422: case V1423:
+                return 0x0DA4064;
             default:
                 LOG_WARN("Unsupported firmware version: 0x%x", getSystemSwVersion() & VERSION_MASK);
                 return -1;
@@ -216,6 +236,17 @@ namespace offsets {
                 return 0x0D73064 + 0x24;
             case V1000: case V1001: case V1020: case V1040: case V1060:
                 return 0x0D79064 + 0x24;
+            case V1200: case V1202: case V1220: case V1240: case V1260:
+            case V1270:
+                return 0x0D83064 + 0x24;
+            case V1300: case V1320:
+                return 0x0D99064 + 0x24;
+            case V1340: case V1342:
+                return 0x0D99064 + 0x24;
+            case V1360:
+                return 0x0D9C064 + 0x24;
+            case V1400: case V1410: case V1420: case V1422: case V1423:
+                return 0x0DA4064 + 0x24;
             default:
                 LOG_WARN("Unsupported firmware version: 0x%x", getSystemSwVersion() & VERSION_MASK);
                 return -1;
@@ -246,6 +277,17 @@ namespace offsets {
                 return 0x0D73064 + 0x8C;
             case V1000: case V1001: case V1020: case V1040: case V1060:
                 return 0x0D79064 + 0x8C;
+            case V1200: case V1202: case V1220: case V1240: case V1260:
+            case V1270:
+                return 0x0D83064 + 0x8C;
+            case V1300: case V1320:
+                return 0x0D99064 + 0x8C;
+            case V1340: case V1342:
+                return 0x0D99064 + 0x8C;
+            case V1360:
+                return 0x0D9C064 + 0x8C;
+            case V1400: case V1410: case V1420: case V1422: case V1423:
+                return 0x0DA4064 + 0x8C;
             default:
                 LOG_WARN("Unsupported firmware version: 0x%x", getSystemSwVersion() & VERSION_MASK);
                 return -1;
@@ -280,6 +322,17 @@ namespace offsets {
                 return 0x2FDB510;
             case V1000: case V1001: case V1020: case V1040: case V1060:
                 return 0x2FA3510;
+            case V1200: case V1202: case V1220: case V1240: case V1260:
+            case V1270:
+                return 0x30D7510;
+            case V1300: case V1320:
+                return 0x3133510;
+            case V1340: case V1342:
+                return 0x3137510;
+            case V1360:
+                return 0x314B510;
+            case V1400: case V1410: case V1420: case V1422: case V1423:
+                return 0x315B510;
             default:
                 LOG_WARN("Unsupported firmware version: 0x%x", getSystemSwVersion() & VERSION_MASK);
                 return -1;

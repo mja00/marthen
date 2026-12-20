@@ -22,7 +22,7 @@ namespace {
  * major.minor in the top 16 bits, e.g. 0x13600000 for 13.60. On a newer
  * firmware the built-in kstuff is not loaded: it would patch the kernel at
  * offsets it does not have for that firmware. */
-constexpr uint32_t kKstuffMaxFirmware = 0x13600000u;
+constexpr uint32_t kKstuffMaxFirmware = 0x14230000u;
 
 constexpr size_t kNoticeMax = 3;
 constexpr size_t kNoticeBytes = 320;

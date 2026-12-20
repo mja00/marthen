@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "AniketosHEN",
-  "short_name": "Aniketos",
-  "description": "Remote control for AniketosHEN on your PS5",
+  "name": "MartHen",
+  "short_name": "MartHen",
+  "description": "Remote control for MartHen on your PS5",
   "start_url": "/#/console",
   "scope": "/",
   "display": "standalone",
