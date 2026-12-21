@@ -36,6 +36,17 @@ static bool remount(const char *device, const char *path) {
                 MNT_UPDATE) == 0;
 }
 
+static bool remount_readonly(const char *device, const char *path) {
+  BootstrapIovec iov[] = {
+      BUILD_IOVEC("fstype"), BUILD_IOVEC("exfatfs"),
+      BUILD_IOVEC("fspath"), BUILD_IOVEC(path),
+      BUILD_IOVEC("from"),   BUILD_IOVEC(device),
+      BUILD_IOVEC("ro"),     {NULL, 0},
+  };
+  return nmount((struct iovec *)iov, sizeof(iov) / sizeof(iov[0]),
+                MNT_UPDATE | MNT_RDONLY) == 0;
+}
+
 void bootstrap_filesystem_create_directories(void) {
   mkdir(ONION_DIST_DATA_ROOT, 0777);
   mkdir(ONION_DIST_DATA_ROOT "/payloads", 0777);
@@ -54,17 +65,32 @@ bool bootstrap_filesystem_mount_system(void) {
   if (!remount("/dev/ssd0.system", "/system")) {
     perror("failed to mount /system_\nif you see this reboot");
     bootstrap_notify("notify.mount.system");
+    bootstrap_filesystem_restore_system_readonly();
     return false;
   }
   LOG_DEBUG("   Success!");
   return true;
 }
 
+/* A system partition left read-write (async) when the console crashes or
+   loses power is the suspected cause of the Safe Mode / Reset PS5 loops on
+   14.x, so it is only writable while the assets are written. */
+void bootstrap_filesystem_restore_system_readonly(void) {
+  LOG_DEBUG("Restoring system partitions read-only ...");
+  sync();
+  if (!remount_readonly("/dev/ssd0.system", "/system"))
+    LOG_WARN("failed to restore /system read-only");
+  if (!remount_readonly("/dev/ssd0.system_ex", "/system_ex"))
+    LOG_WARN("failed to restore /system_ex read-only");
+  LOG_DEBUG("   Done!");
+}
+
 void bootstrap_filesystem_disable_updates(void) {
-  LOG_DEBUG("Unmounting /update forcefully ...");
+  LOG_DEBUG("Unmounting /update ...");
   unlink("/update/PS5UPDATE.PUP");
   unlink("/update/PS5UPDATE.PUP.net.temp");
-  if (unmount("/update", 0x80000LL) < 0)
-    (void)unmount("/update", 0);
+  sync();
+  if (unmount("/update", 0) < 0)
+    (void)unmount("/update", MNT_FORCE);
   LOG_DEBUG("   Success!");
 }

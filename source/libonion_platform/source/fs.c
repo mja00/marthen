@@ -43,6 +43,27 @@ bool touch_file(const char *path) {
   return false;
 }
 
+/* The rename lives in the parent directory: without this a power cut can
+   keep the old entry even though the new file's data was synced. */
+static void fsync_parent_dir(const char *path) {
+  char dir[1024];
+  const char *slash = strrchr(path, '/');
+  if (!slash)
+    return;
+  const size_t len = slash == path ? 1 : (size_t)(slash - path);
+  if (len >= sizeof(dir))
+    return;
+  memcpy(dir, path, len);
+  dir[len] = '\0';
+  const int fd = open(dir, O_RDONLY | O_DIRECTORY);
+  if (fd < 0)
+    return;
+  if (fsync(fd) != 0)
+    LOG_WARN("write_file_atomic: fsync dir %s failed (%s)", dir,
+             strerror(errno));
+  close(fd);
+}
+
 bool write_file_atomic(const char *path, const void *data, size_t size) {
   char temp_path[1024];
 
@@ -95,6 +116,7 @@ bool write_file_atomic(const char *path, const void *data, size_t size) {
     unlink(temp_path);
     return false;
   }
+  fsync_parent_dir(path);
   return true;
 }
 

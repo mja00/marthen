@@ -169,6 +169,7 @@ int main(void) {
   bootstrap_notify_starting(icon_ready);
   bootstrap_safety_flush(icon_ready);
   LOG_DEBUG("   Written!");
+  bootstrap_filesystem_restore_system_readonly();
 
   bootstrap_filesystem_disable_updates();
 
